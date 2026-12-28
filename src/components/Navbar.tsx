@@ -2,19 +2,18 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
+  ArrowLeft,
   BadgePercent,
   CalendarCheck,
   Home,
   Image as ImageIcon,
-  Menu,
   Phone,
   ShieldCheck,
   ShoppingBag,
   Star,
   UtensilsCrossed,
-  X,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { useCart } from "./CartProvider";
@@ -29,9 +28,9 @@ export function Navbar({
   phone?: string;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { totalItems, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -49,6 +48,7 @@ export function Navbar({
     { href: "/contact", label: "Contact", icon: Phone },
   ];
 
+  const isHome = pathname === "/";
   const cleanWa = whatsappNumber.replace(/[^0-9]/g, "");
   const cleanPhone = phone.replace(/\s+/g, "");
 
@@ -62,12 +62,25 @@ export function Navbar({
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          {/* Left Brand Logo */}
-          <Link href="/" className="shrink-0">
-            <BrandLogo businessName={businessName} variant="light" />
-          </Link>
+          {/* Left: Mobile Back button on sub-pages + Brand Logo */}
+          <div className="flex items-center gap-2 shrink-0">
+            {!isHome && (
+              <button
+                type="button"
+                onClick={() => router.back()}
+                className="lg:hidden inline-flex items-center gap-1 rounded-full border border-[#E0A12E]/45 bg-[#FFFDF9] px-3 py-1.5 text-xs font-semibold text-[#231B16] hover:bg-[#F5ECE0] transition"
+                aria-label="Go back"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 text-[#C86D2D]" />
+                <span>Back</span>
+              </button>
+            )}
+            <Link href="/" className="shrink-0">
+              <BrandLogo businessName={businessName} variant="light" />
+            </Link>
+          </div>
 
-          {/* Center Pill Navigation Bar (matching reference example) */}
+          {/* Center Pill Navigation Bar (Desktop) */}
           <nav
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-1 rounded-full bg-[#FFFDF9]/95 border border-[#E0A12E]/25 p-1.5 shadow-[0_8px_28px_rgba(35,27,22,0.06)]"
@@ -100,7 +113,7 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Right Action Pills + Mobile Toggle */}
+          {/* Right Action Pills */}
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(
@@ -132,95 +145,57 @@ export function Navbar({
             >
               <Phone className="h-4 w-4 text-[#C86D2D]" />
             </a>
-
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#E0A12E]/40 bg-[#FFFDF9] text-[#231B16] hover:bg-[#F5ECE0]"
-              aria-label="Toggle side menu"
-            >
-              {mobileOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Compact Icon-Rail Side Drawer with Labels on Hover */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden bg-[#1D1A17]/40 backdrop-blur-xs"
-          onClick={() => setMobileOpen(false)}
+      {/* Mobile Always-Visible Floating Right Icon Rail (Home Page Only, Content Unblurred) */}
+      {isHome && (
+        <aside
+          aria-label="Mobile Quick Navigation"
+          className="fixed right-2 top-1/2 -translate-y-1/2 z-30 lg:hidden flex flex-col items-center gap-2 rounded-full bg-[#FFFDF9]/92 backdrop-blur-md border border-[#E0A12E]/35 p-1.5 shadow-[0_12px_32px_rgba(35,27,22,0.14)]"
         >
-          <aside
-            onClick={(e) => e.stopPropagation()}
-            className="group/rail fixed top-0 right-0 h-full w-[76px] hover:w-52 transition-all duration-300 bg-[#FAF6F0] border-l border-[#E0A12E]/30 shadow-2xl flex flex-col justify-between py-5 px-3 overflow-hidden"
-            aria-label="Mobile Navigation Drawer"
-          >
-            <div className="flex flex-col gap-3">
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#F5ECE0] text-[#231B16] hover:bg-[#C86D2D] hover:text-[#FFFDF9] transition"
-                aria-label="Close drawer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
-              <div className="mt-2 flex flex-col gap-2.5">
-                {navLinks.map((link) => {
-                  const Icon = link.icon;
-                  const isActive =
-                    link.href === "/"
-                      ? pathname === "/"
-                      : pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      title={link.label}
-                      onClick={() => setMobileOpen(false)}
-                      className={`group/item relative flex items-center gap-3 rounded-full p-2.5 transition-all ${
-                        isActive
-                          ? "bg-[#C86D2D] text-[#FFFDF9] shadow-sm"
-                          : "bg-[#F5ECE0] text-[#231B16] hover:bg-[#C86D2D] hover:text-[#FFFDF9]"
-                      }`}
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="whitespace-nowrap text-xs font-semibold opacity-0 group-hover/rail:opacity-100 transition-opacity duration-200">
-                        {link.label}
-                      </span>
-                      {link.badge && (
-                        <span className="absolute -top-1 -right-1 rounded-full bg-[#E0A12E] px-1.5 py-0.5 text-[8px] font-bold text-[#1D1A17]">
-                          {link.badge}
-                        </span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2.5 border-t border-[#E0A12E]/25 pt-4">
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+            const isActive = pathname === link.href;
+            return (
               <Link
-                href="/admin"
-                title="Admin CMS"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 rounded-full bg-[#26221E] p-2.5 text-[#FAF6F0] hover:bg-[#C86D2D] transition"
+                key={link.href}
+                href={link.href}
+                aria-label={link.label}
+                className={`group/icon relative flex h-9 w-9 items-center justify-center rounded-full transition-all ${
+                  isActive
+                    ? "bg-[#C86D2D] text-[#FFFDF9] shadow-sm"
+                    : "bg-[#F5ECE0]/85 text-[#231B16] hover:bg-[#C86D2D] hover:text-[#FFFDF9]"
+                }`}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center">
-                  <ShieldCheck className="h-4 w-4" />
-                </span>
-                <span className="whitespace-nowrap text-xs font-semibold opacity-0 group-hover/rail:opacity-100 transition-opacity duration-200">
-                  Admin CMS
+                <Icon className="h-4 w-4" />
+                {link.badge && (
+                  <span className="absolute -top-1 -right-1 rounded-full bg-[#E0A12E] px-1 py-0.2 text-[7px] font-bold text-[#1D1A17]">
+                    {link.badge}
+                  </span>
+                )}
+                {/* Floating Label Tooltip on Hover / Focus */}
+                <span className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-[#26221E] px-3 py-1 text-[11px] font-semibold text-[#FAF6F0] opacity-0 translate-x-1 group-hover/icon:opacity-100 group-hover/icon:translate-x-0 group-focus-visible/icon:opacity-100 transition-all shadow-md">
+                  {link.label}
                 </span>
               </Link>
-            </div>
-          </aside>
-        </div>
+            );
+          })}
+
+          <div className="h-px w-5 bg-[#E0A12E]/30 my-0.5" />
+
+          <Link
+            href="/admin"
+            aria-label="Admin CMS"
+            className="group/icon relative flex h-9 w-9 items-center justify-center rounded-full bg-[#26221E] text-[#FAF6F0] hover:bg-[#C86D2D] transition-all"
+          >
+            <ShieldCheck className="h-4 w-4" />
+            <span className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-[#26221E] px-3 py-1 text-[11px] font-semibold text-[#FAF6F0] opacity-0 translate-x-1 group-hover/icon:opacity-100 group-hover/icon:translate-x-0 transition-all shadow-md">
+              Admin CMS
+            </span>
+          </Link>
+        </aside>
       )}
 
       {/* Sticky Mobile Ordering Bar */}
