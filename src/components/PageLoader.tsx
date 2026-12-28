@@ -15,8 +15,8 @@ export function PageLoader() {
       return;
     }
 
-    const t1 = setTimeout(() => setPhase("exiting"), 750);
-    const t2 = setTimeout(() => setPhase("done"), 1350);
+    const t1 = setTimeout(() => setPhase("exiting"), 550);
+    const t2 = setTimeout(() => setPhase("done"), 1100);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -27,23 +27,23 @@ export function PageLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#18120E] text-[#FAF6F0] transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF6F0] text-[#231B16] transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] ${
         phase === "exiting" ? "-translate-y-full" : "translate-y-0"
       }`}
       aria-hidden="true"
     >
       <div className="flex flex-col items-center gap-5 px-6 text-center">
-        <BrandEmblem variant="dark" className="h-24 w-24 shadow-2xl" />
+        <BrandEmblem className="h-24 w-24 shadow-lg" />
         <div>
-          <p className="font-display text-3xl sm:text-4xl font-medium tracking-[0.14em] text-[#FAF6F0]">
+          <p className="font-display text-3xl sm:text-4xl font-semibold tracking-[0.12em] text-[#231B16]">
             KD YOUNG
           </p>
-          <p className="mt-1 text-[11px] uppercase tracking-[0.32em] text-[#D99B26]">
+          <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C86D2D]">
             Cafe &amp; Restaurant
           </p>
         </div>
-        <div className="h-[2px] w-44 overflow-hidden rounded-full bg-[#231B16]">
-          <div className="h-full w-full origin-left bg-[#C86D2D] animate-[loaderBar_0.75s_ease-out_forwards]" />
+        <div className="h-[2.5px] w-44 overflow-hidden rounded-full bg-[#F4EBDD]">
+          <div className="h-full w-full origin-left bg-[#C86D2D] animate-[loaderBar_0.55s_ease-out_forwards]" />
         </div>
       </div>
     </div>
