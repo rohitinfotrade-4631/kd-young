@@ -73,19 +73,19 @@ export function MenuCard({
       {/* Bottom Editorial Details */}
       <div className="flex flex-1 flex-col pt-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C49E76]">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C86D2D]">
             {item.category_name}
           </span>
         </div>
 
         <h3
           onClick={() => onSelect?.(item)}
-          className="font-display text-2xl font-medium text-[#2E1E17] leading-snug mt-1 cursor-pointer group-hover:text-[#73503C] transition"
+          className="font-display text-2xl font-medium text-[#231B16] leading-snug mt-1 cursor-pointer group-hover:text-[#C86D2D] transition"
         >
           {item.name}
         </h3>
 
-        <p className="mt-2 text-sm text-[#6E5D53] line-clamp-2 leading-relaxed">
+        <p className="mt-2 text-sm text-[#5E534B] line-clamp-2 leading-relaxed">
           {item.description}
         </p>
 
@@ -98,8 +98,8 @@ export function MenuCard({
                 onClick={() => setSelectedSize(sz)}
                 className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
                   selectedSize?.label === sz.label
-                    ? "bg-[#2E1E17] text-[#F7EFE5]"
-                    : "bg-[#F7EFE5] text-[#6E5D53] hover:bg-[#C49E76]/30 hover:text-[#2E1E17]"
+                    ? "bg-[#231B16] text-[#FAF6F0]"
+                    : "bg-[#F4EBDD] text-[#5E534B] hover:bg-[#D99B26]/25 hover:text-[#231B16]"
                 }`}
               >
                 {sz.label}
@@ -108,9 +108,9 @@ export function MenuCard({
           </div>
         )}
 
-        {/* Bottom Split Row: Mocha Price Left + Interactive Add Pill Right */}
-        <div className="mt-auto pt-5 flex items-center justify-between border-t border-[#C49E76]/15">
-          <span className="font-display text-2xl font-semibold text-[#73503C]">
+        {/* Bottom Split Row: Terracotta Amber Price Left + Interactive Add Pill Right */}
+        <div className="mt-auto pt-5 flex items-center justify-between border-t border-[#D99B26]/15">
+          <span className="font-display text-2xl font-semibold text-[#C86D2D]">
             ₹{activePrice.toFixed(0)}
           </span>
           <button
@@ -125,12 +125,12 @@ export function MenuCard({
                 image_url: item.image_url,
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#F7EFE5] px-4 py-2 text-xs font-semibold text-[#2E1E17] hover:bg-[#2E1E17] hover:text-[#F7EFE5] transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F4EBDD] px-4 py-2 text-xs font-semibold text-[#231B16] hover:bg-[#C86D2D] hover:text-[#FFFDF9] transition"
             aria-label={`Add ${item.name} to order`}
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add</span>
-            <ShoppingBag className="h-3.5 w-3.5 ml-0.5 text-[#73503C] group-hover:text-current" />
+            <ShoppingBag className="h-3.5 w-3.5 ml-0.5 text-[#C86D2D] group-hover:text-current" />
           </button>
         </div>
       </div>

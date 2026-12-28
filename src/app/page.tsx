@@ -49,7 +49,7 @@ export default function HomePage() {
   const cleanWa = settings.whatsapp_number.replace(/[^0-9]/g, "");
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF7F1]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F0]">
       <Navbar
         businessName={settings.business_name}
         whatsappNumber={settings.whatsapp_number}

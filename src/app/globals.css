@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #F7EFE5;
-  --cream-light: #FBF7F1;
+  --cream: #F4EBDD;
+  --cream-light: #FAF6F0;
   --card-white: #FFFDF9;
-  --latte: #C49E76;
-  --mocha: #73503C;
-  --espresso: #2E1E17;
-  --espresso-deep: #1E130E;
-  --taupe: #6E5D53;
+  --amber: #C86D2D;
+  --gold: #D99B26;
+  --espresso: #231B16;
+  --espresso-deep: #18120E;
+  --taupe: #5E534B;
 }
 
 @theme inline {
-  --color-canvas: #FBF7F1;
-  --color-mocha-brand: #73503C;
-  --color-latte-brand: #C49E76;
-  --color-espresso-brand: #2E1E17;
+  --color-canvas: #FAF6F0;
+  --color-amber-brand: #C86D2D;
+  --color-gold-brand: #D99B26;
+  --color-espresso-brand: #231B16;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-script: var(--font-satisfy), cursive;
@@ -40,22 +40,22 @@ body {
   font-family: var(--font-script);
 }
 
-/* Soft Mocha & Cream radial glow */
+/* Soft Warm Amber & Cream radial glow (harmonized with official logo, never harsh) */
 .mocha-radial-glow {
   background: radial-gradient(
     circle,
-    rgba(196, 158, 118, 0.34) 0%,
-    rgba(247, 239, 229, 0.55) 45%,
-    rgba(251, 247, 241, 0) 74%
+    rgba(217, 155, 38, 0.18) 0%,
+    rgba(200, 109, 45, 0.12) 40%,
+    rgba(250, 246, 240, 0) 74%
   );
 }
 
-/* Premium Mocha & Cream food card */
+/* Smooth Warm Editorial Food Card */
 .card-luxury {
   background-color: #FFFDF9;
   border-radius: 20px;
-  border: 1px solid rgba(196, 158, 118, 0.22);
-  box-shadow: 0 16px 40px rgba(46, 30, 23, 0.06);
+  border: 1px solid rgba(217, 155, 38, 0.22);
+  box-shadow: 0 16px 40px rgba(35, 27, 22, 0.055);
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease;
@@ -63,8 +63,8 @@ body {
 
 .card-luxury:hover {
   transform: translateY(-6px);
-  border-color: rgba(115, 80, 60, 0.45);
-  box-shadow: 0 26px 58px rgba(46, 30, 23, 0.13);
+  border-color: rgba(200, 109, 45, 0.45);
+  box-shadow: 0 26px 58px rgba(35, 27, 22, 0.12);
 }
 
 /* Loader bar animation */
@@ -140,12 +140,12 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FBF7F1;
+  background: #FAF6F0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #73503C;
+  background: #C86D2D;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E1E17;
+  background: #A9561D;
 }

@@ -42,8 +42,8 @@ export function Navbar({
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "bg-[#F7EFE5]/95 backdrop-blur-md border-b border-[#C49E76]/30 shadow-[0_6px_25px_rgba(46,30,23,0.06)] py-3"
-            : "bg-[#F7EFE5]/85 backdrop-blur-xs py-3.5"
+            ? "bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#D99B26]/25 shadow-[0_6px_25px_rgba(35,27,22,0.06)] py-2.5"
+            : "bg-[#FAF6F0]/90 backdrop-blur-xs py-3"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -65,8 +65,8 @@ export function Navbar({
                   href={link.href}
                   className={`relative py-1 text-sm font-medium transition ${
                     isActive
-                      ? "text-[#2E1E17] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#6B442E]"
-                      : "text-[#6E5D53] hover:text-[#2E1E17]"
+                      ? "text-[#231B16] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#C86D2D]"
+                      : "text-[#5E534B] hover:text-[#C86D2D]"
                   }`}
                 >
                   {link.label}
@@ -83,7 +83,7 @@ export function Navbar({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#6B442E] px-5 py-2.5 text-xs font-semibold text-[#F7EFE5] shadow-sm hover:bg-[#2E1E17] transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#C86D2D] px-5 py-2.5 text-xs font-semibold text-[#FFFDF9] shadow-sm hover:bg-[#A9561D] transition"
             >
               <MessageCircle className="h-3.5 w-3.5 text-[#F7EFE5]" />
               Order / Reserve

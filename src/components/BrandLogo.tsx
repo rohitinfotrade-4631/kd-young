@@ -8,9 +8,9 @@ export function BrandEmblem({
 }) {
   return (
     <img
-      src="/images/real/kd-logo-mocha.png"
+      src="/images/real/kd-logo-official.png"
       alt="KD Young Cafe & Restaurant Logo"
-      className={`${className} rounded-full object-cover object-center shadow-sm ring-2 ring-[#C49E76]/60 bg-[#73503C]`}
+      className={`${className} rounded-full object-contain shadow-sm ring-1 ring-[#D99B26]/55`}
     />
   );
 }
@@ -22,8 +22,8 @@ export function BrandLogo({
   businessName?: string;
   variant?: "light" | "dark";
 }) {
-  const titleColor = variant === "light" ? "text-[#2E1E17]" : "text-[#F7EFE5]";
-  const subColor = variant === "light" ? "text-[#73503C]" : "text-[#C49E76]";
+  const titleColor = variant === "light" ? "text-[#231B16]" : "text-[#FAF6F0]";
+  const subColor = variant === "light" ? "text-[#C86D2D]" : "text-[#D99B26]";
 
   return (
     <div className="inline-flex items-center gap-3 group">

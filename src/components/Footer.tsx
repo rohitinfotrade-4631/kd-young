@@ -8,7 +8,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
   const cleanWa = settings.whatsapp_number.replace(/[^0-9]/g, "");
 
   return (
-    <footer className="bg-[#1E130E] text-[#F7EFE5] pt-16 pb-20 lg:pb-12 border-t border-[#C49E76]/25">
+    <footer className="bg-[#18120E] text-[#FAF6F0] pt-16 pb-20 lg:pb-12 border-t border-[#D99B26]/25">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}

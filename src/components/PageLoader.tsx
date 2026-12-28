@@ -27,23 +27,23 @@ export function PageLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1E130E] text-[#F7EFE5] transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#18120E] text-[#FAF6F0] transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] ${
         phase === "exiting" ? "-translate-y-full" : "translate-y-0"
       }`}
       aria-hidden="true"
     >
       <div className="flex flex-col items-center gap-5 px-6 text-center">
-        <BrandEmblem variant="dark" className="h-24 w-24 shadow-xl" />
+        <BrandEmblem variant="dark" className="h-24 w-24 shadow-2xl" />
         <div>
-          <p className="font-display text-3xl sm:text-4xl font-medium tracking-[0.14em] text-[#F7EFE5]">
+          <p className="font-display text-3xl sm:text-4xl font-medium tracking-[0.14em] text-[#FAF6F0]">
             KD YOUNG
           </p>
-          <p className="mt-1 text-[11px] uppercase tracking-[0.32em] text-[#C49E76]">
+          <p className="mt-1 text-[11px] uppercase tracking-[0.32em] text-[#D99B26]">
             Cafe &amp; Restaurant
           </p>
         </div>
-        <div className="h-[2px] w-44 overflow-hidden rounded-full bg-[#2E1E17]">
-          <div className="h-full w-full origin-left bg-[#C49E76] animate-[loaderBar_0.75s_ease-out_forwards]" />
+        <div className="h-[2px] w-44 overflow-hidden rounded-full bg-[#231B16]">
+          <div className="h-full w-full origin-left bg-[#C86D2D] animate-[loaderBar_0.75s_ease-out_forwards]" />
         </div>
       </div>
     </div>
