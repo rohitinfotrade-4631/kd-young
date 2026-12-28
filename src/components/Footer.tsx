@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { Camera, Clock, Coffee, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { Camera, Clock, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 import type { SiteSettings } from "@/lib/types";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
@@ -12,18 +13,8 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C49E76] bg-[#2E1E17] text-[#C49E76]">
-                <Coffee className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="font-display text-2xl font-semibold tracking-[0.08em] text-[#F7EFE5] leading-none">
-                  KD YOUNG
-                </p>
-                <p className="text-[9px] uppercase tracking-[0.28em] text-[#C49E76] mt-1">
-                  Cafe &amp; Restaurant
-                </p>
-              </div>
+            <Link href="/" className="inline-block">
+              <BrandLogo businessName={settings.business_name} variant="dark" />
             </Link>
             <p className="text-sm text-[#F7EFE5]/70 leading-relaxed max-w-xs">
               Warm yellow seating, artisan coffee, freshly baked cakes &amp;

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { BrandEmblem } from "./BrandLogo";
 
 export function PageLoader() {
   const [phase, setPhase] = useState<"loading" | "exiting" | "done">("loading");
@@ -32,9 +33,7 @@ export function PageLoader() {
       aria-hidden="true"
     >
       <div className="flex flex-col items-center gap-5 px-6 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#C49E76]/60 bg-[#2E1E17] font-display text-2xl font-semibold tracking-wider text-[#F7EFE5] shadow-lg">
-          KD
-        </div>
+        <BrandEmblem variant="dark" className="h-16 w-16 shadow-xl" />
         <div>
           <p className="font-display text-3xl sm:text-4xl font-medium tracking-[0.14em] text-[#F7EFE5]">
             KD YOUNG

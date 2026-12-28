@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Coffee, Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 import { useCart } from "./CartProvider";
 
 export function Navbar({
@@ -46,19 +47,9 @@ export function Navbar({
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left Brand Logo (matching example image) */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6B442E]/10 text-[#6B442E] group-hover:bg-[#6B442E] group-hover:text-[#F7EFE5] transition">
-              <Coffee className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#2E1E17] leading-none">
-                {businessName.includes("KD YOUNG") ? "KD Young" : businessName}
-              </p>
-              <p className="text-[9px] uppercase tracking-[0.26em] text-[#73503C] mt-0.5">
-                — Cafe &amp; Restaurant —
-              </p>
-            </div>
+          {/* Left Brand Logo */}
+          <Link href="/">
+            <BrandLogo businessName={businessName} variant="light" />
           </Link>
 
           {/* Center Navigation Links */}
