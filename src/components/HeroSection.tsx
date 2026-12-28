@@ -56,7 +56,7 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
             }}
           />
           {/* Mobile readability overlay */}
-          <div className="absolute inset-0 bg-[#F4EBDD]/78 lg:hidden" />
+          <div className="absolute inset-0 bg-[#F4EBDD]/86 lg:hidden" />
         </div>
 
         {/* Subtle Botanical Line-Art Left Margin Accent */}
@@ -83,7 +83,7 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
             </div>
 
             <div className="space-y-1">
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-[60px] font-semibold text-[#231B16] leading-[1.03] tracking-[-0.02em]">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-[60px] font-semibold text-[#231B16] leading-[1.03] tracking-[-0.02em]">
                 Welcome to
                 <span className="block mt-0.5">
                   KD Young

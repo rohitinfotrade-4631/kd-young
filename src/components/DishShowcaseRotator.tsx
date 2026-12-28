@@ -97,16 +97,16 @@ export function DishShowcaseRotator({ items }: { items: MenuItem[] }) {
           </div>
         </div>
 
-        {/* Right Rotating Wooden/Mocha Tasting Board */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center">
-          <div className="relative flex h-[340px] w-[340px] sm:h-[430px] sm:w-[430px] items-center justify-center rounded-full border border-[#E0A12E]/30 bg-gradient-to-br from-[#2C2722] via-[#26221E] to-[#1D1A17] p-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
-            {/* Inner wood-grain ring */}
+        {/* Right Rotating Wooden/Charcoal Tasting Board */}
+        <div className="lg:col-span-7 flex flex-col items-center justify-center overflow-hidden py-2">
+          <div className="relative flex h-[270px] w-[270px] sm:h-[430px] sm:w-[430px] items-center justify-center rounded-full border border-[#E0A12E]/30 bg-gradient-to-br from-[#2C2722] via-[#26221E] to-[#1D1A17] p-5 sm:p-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
+            {/* Inner ring */}
             <div className="absolute inset-4 rounded-full border border-[#E0A12E]/20" />
 
             {/* Center Active Dish */}
             <div
               key={current.id}
-              className="relative z-10 h-52 w-52 sm:h-64 sm:w-64 overflow-hidden rounded-full border-4 border-[#F5ECE0] shadow-2xl transition-all duration-500 animate-[plateReveal_0.45s_ease-out]"
+              className="relative z-10 h-44 w-44 sm:h-64 sm:w-64 overflow-hidden rounded-full border-4 border-[#F5ECE0] shadow-2xl transition-all duration-500 animate-[plateReveal_0.45s_ease-out]"
             >
               <img
                 src={current.image_url}
