@@ -43,18 +43,18 @@ export function EnquiryForm() {
 
   if (done) {
     return (
-      <div className="rounded-2xl bg-[#FDEEE0]/70 p-8 text-center space-y-3">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-[#DC843E]" />
-        <h4 className="font-display text-2xl font-medium text-[#2E262A]">
+      <div className="rounded-2xl bg-[#F7EFE5] p-8 text-center space-y-3 border border-[#C49E76]/30">
+        <CheckCircle2 className="mx-auto h-10 w-10 text-[#73503C]" />
+        <h4 className="font-display text-2xl font-medium text-[#2E1E17]">
           Enquiry Received
         </h4>
-        <p className="text-sm text-[#6E696C]">
+        <p className="text-sm text-[#6E5D53]">
           Thank you for reaching out to KD Young Cafe &amp; Restaurant. Our team
           will contact you shortly.
         </p>
         <button
           onClick={() => setDone(false)}
-          className="text-xs font-semibold text-[#DC843E] underline"
+          className="text-xs font-semibold text-[#73503C] underline"
         >
           Send Another Message
         </button>
@@ -70,20 +70,20 @@ export function EnquiryForm() {
           placeholder="Your Name *"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="rounded-full bg-[#F7F5F4] px-5 py-3 text-sm text-[#2E262A] placeholder:text-[#A09B9E] focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+          className="rounded-full border border-[#C49E76]/35 bg-[#FBF7F1] px-5 py-3 text-sm text-[#2E1E17] placeholder:text-[#6E5D53]/65 focus:bg-white focus:border-[#73503C] focus:outline-none"
         />
         <input
           type="tel"
           placeholder="Phone Number *"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="rounded-full bg-[#F7F5F4] px-5 py-3 text-sm text-[#2E262A] placeholder:text-[#A09B9E] focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+          className="rounded-full border border-[#C49E76]/35 bg-[#FBF7F1] px-5 py-3 text-sm text-[#2E1E17] placeholder:text-[#6E5D53]/65 focus:bg-white focus:border-[#73503C] focus:outline-none"
         />
       </div>
       <select
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
-        className="w-full rounded-full bg-[#F7F5F4] px-5 py-3 text-sm text-[#2E262A] focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+        className="w-full rounded-full border border-[#C49E76]/35 bg-[#FBF7F1] px-5 py-3 text-sm text-[#2E1E17] focus:bg-white focus:border-[#73503C] focus:outline-none"
       >
         <option>Table Booking / Party Enquiry</option>
         <option>Custom Celebration Cake Order</option>
@@ -95,15 +95,15 @@ export function EnquiryForm() {
         placeholder="Tell us about your visit, table size, or custom cake request *"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        className="w-full rounded-2xl bg-[#F7F5F4] px-5 py-3 text-sm text-[#2E262A] placeholder:text-[#A09B9E] focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+        className="w-full rounded-2xl border border-[#C49E76]/35 bg-[#FBF7F1] px-5 py-3 text-sm text-[#2E1E17] placeholder:text-[#6E5D53]/65 focus:bg-white focus:border-[#73503C] focus:outline-none"
       />
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-red-700">{error}</p>}
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#DC843E] py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#C97330] transition disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2E1E17] py-3.5 text-sm font-semibold text-[#F7EFE5] shadow-sm hover:bg-[#73503C] transition disabled:opacity-60"
       >
-        <Send className="h-4 w-4" />
+        <Send className="h-4 w-4 text-[#C49E76]" />
         {loading ? "Sending..." : "Send Enquiry"}
       </button>
     </form>

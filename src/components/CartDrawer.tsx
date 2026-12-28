@@ -145,16 +145,16 @@ export function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#2E262A]/45 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#1E130E]/55 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label="Your Order Cart"
     >
-      <div className="relative flex h-full w-full max-w-md flex-col bg-[#FFFDFB] text-[#2E262A] shadow-2xl">
+      <div className="relative flex h-full w-full max-w-md flex-col bg-[#FBF7F1] text-[#2E1E17] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between bg-[#362B31] px-6 py-5 text-white">
+        <div className="flex items-center justify-between bg-[#1E130E] px-6 py-5 text-[#F7EFE5]">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="h-5 w-5 text-[#DC843E]" />
+            <ShoppingBag className="h-5 w-5 text-[#C49E76]" />
             <h2 className="font-display text-2xl font-medium">Your Order</h2>
           </div>
           <button
@@ -162,7 +162,7 @@ export function CartDrawer() {
               setConfirmedOrder(null);
               closeCart();
             }}
-            className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white transition"
+            className="rounded-full p-1.5 text-[#F7EFE5]/80 hover:bg-white/10 hover:text-white transition"
             aria-label="Close cart"
           >
             <X className="h-5 w-5" />
@@ -172,25 +172,25 @@ export function CartDrawer() {
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {confirmedOrder ? (
-            <div className="rounded-2xl bg-[#FDEEE0]/70 p-6 text-center space-y-4">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-[#DC843E]" />
+            <div className="rounded-2xl bg-[#F7EFE5] border border-[#C49E76]/35 p-6 text-center space-y-4">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-[#73503C]" />
               <div>
-                <p className="font-script text-xl text-[#DC843E]">
+                <p className="font-script text-xl text-[#73503C]">
                   Order Received
                 </p>
-                <h3 className="font-display text-3xl font-semibold text-[#2E262A] mt-1">
+                <h3 className="font-display text-3xl font-semibold text-[#2E1E17] mt-1">
                   {confirmedOrder.order_code}
                 </h3>
               </div>
-              <p className="text-sm text-[#6E696C] leading-relaxed">
-                Thank you, <span className="font-semibold text-[#2E262A]">{name}</span>! Your
+              <p className="text-sm text-[#6E5D53] leading-relaxed">
+                Thank you, <span className="font-semibold text-[#2E1E17]">{name}</span>! Your
                 order totaling{" "}
-                <span className="font-semibold text-[#DC843E]">
+                <span className="font-semibold text-[#73503C]">
                   ₹{confirmedOrder.total_amount}
                 </span>{" "}
                 has been logged with our kitchen.
               </p>
-              <div className="rounded-xl bg-white p-3 text-xs text-[#6E696C]">
+              <div className="rounded-xl bg-[#FFFDF9] p-3 text-xs text-[#6E5D53]">
                 Payment Status: <strong>Pay on Pickup / Delivery / Counter</strong>
               </div>
               <button
@@ -198,24 +198,24 @@ export function CartDrawer() {
                   setConfirmedOrder(null);
                   closeCart();
                 }}
-                className="w-full rounded-full bg-[#DC843E] py-3 text-xs font-semibold text-white hover:bg-[#C97330] transition"
+                className="w-full rounded-full bg-[#2E1E17] py-3 text-xs font-semibold text-[#F7EFE5] hover:bg-[#73503C] transition"
               >
                 Continue Exploring Menu
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="py-16 text-center space-y-4">
-              <ShoppingBag className="mx-auto h-12 w-12 text-[#DC843E]/40" />
-              <p className="font-display text-2xl text-[#2E262A]">
+              <ShoppingBag className="mx-auto h-12 w-12 text-[#C49E76]" />
+              <p className="font-display text-2xl text-[#2E1E17]">
                 Your order bag is empty
               </p>
-              <p className="text-sm text-[#6E696C]">
+              <p className="text-sm text-[#6E5D53]">
                 Explore our handcrafted burgers, pizzas, shakes &amp; tandoori
                 specialties.
               </p>
               <button
                 onClick={closeCart}
-                className="inline-block rounded-full bg-[#DC843E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#C97330] transition"
+                className="inline-block rounded-full bg-[#2E1E17] px-6 py-2.5 text-xs font-semibold text-[#F7EFE5] hover:bg-[#73503C] transition"
               >
                 Browse Menu
               </button>
@@ -227,7 +227,7 @@ export function CartDrawer() {
                 {items.map((item) => (
                   <div
                     key={item.key}
-                    className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_8px_24px_rgba(46,38,42,0.05)]"
+                    className="flex items-center gap-3 rounded-2xl bg-[#FFFDF9] p-3 border border-[#C49E76]/25 shadow-xs"
                   >
                     <img
                       src={item.image_url}
@@ -248,16 +248,16 @@ export function CartDrawer() {
                         </h4>
                       </div>
                       {item.size && (
-                        <p className="text-xs text-[#6E696C]">{item.size}</p>
+                        <p className="text-xs text-[#6E5D53]">{item.size}</p>
                       )}
-                      <p className="text-sm font-semibold text-[#DC843E] mt-1">
-                        ₹{(item.price * item.quantity).toFixed(2)}
+                      <p className="text-sm font-semibold text-[#73503C] mt-1">
+                        ₹{(item.price * item.quantity).toFixed(0)}
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => updateQty(item.key, -1)}
-                        className="h-7 w-7 rounded-full flex items-center justify-center bg-[#F7F5F4] hover:bg-[#DC843E] hover:text-white transition"
+                        className="h-7 w-7 rounded-full flex items-center justify-center bg-[#F7EFE5] hover:bg-[#2E1E17] hover:text-[#F7EFE5] transition"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="h-3.5 w-3.5" />
@@ -267,14 +267,14 @@ export function CartDrawer() {
                       </span>
                       <button
                         onClick={() => updateQty(item.key, 1)}
-                        className="h-7 w-7 rounded-full flex items-center justify-center bg-[#F7F5F4] hover:bg-[#DC843E] hover:text-white transition"
+                        className="h-7 w-7 rounded-full flex items-center justify-center bg-[#F7EFE5] hover:bg-[#2E1E17] hover:text-[#F7EFE5] transition"
                         aria-label="Increase quantity"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => removeItem(item.key)}
-                        className="ml-1 p-1 text-[#6E696C] hover:text-red-600"
+                        className="ml-1 p-1 text-[#6E5D53] hover:text-red-700"
                         aria-label="Remove item"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -285,8 +285,8 @@ export function CartDrawer() {
               </div>
 
               {/* Customer Details Form */}
-              <div className="space-y-3 border-t border-[#2E262A]/10 pt-4">
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-[#DC843E]">
+              <div className="space-y-3 border-t border-[#C49E76]/25 pt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-[#73503C]">
                   Guest &amp; Service Details
                 </h3>
                 <div className="grid grid-cols-3 gap-2">
@@ -303,8 +303,8 @@ export function CartDrawer() {
                       onClick={() => setOrderType(opt.id)}
                       className={`rounded-full py-2 text-xs font-semibold transition ${
                         orderType === opt.id
-                          ? "bg-[#362B31] text-white"
-                          : "bg-[#F7F5F4] text-[#6E696C] hover:bg-[#FCE6CE]"
+                          ? "bg-[#2E1E17] text-[#F7EFE5]"
+                          : "bg-[#F7EFE5] text-[#6E5D53] hover:bg-[#C49E76]/30"
                       }`}
                     >
                       {opt.label}
@@ -316,14 +316,14 @@ export function CartDrawer() {
                   placeholder="Your Full Name *"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-full bg-[#F7F5F4] px-4 py-2.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+                  className="w-full rounded-full border border-[#C49E76]/35 bg-[#FFFDF9] px-4 py-2.5 text-sm focus:border-[#73503C] focus:outline-none"
                 />
                 <input
                   type="tel"
                   placeholder="Phone / WhatsApp Number *"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-full bg-[#F7F5F4] px-4 py-2.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+                  className="w-full rounded-full border border-[#C49E76]/35 bg-[#FFFDF9] px-4 py-2.5 text-sm focus:border-[#73503C] focus:outline-none"
                 />
                 {orderType !== "pickup" && (
                   <input
@@ -335,7 +335,7 @@ export function CartDrawer() {
                     }
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full rounded-full bg-[#F7F5F4] px-4 py-2.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+                    className="w-full rounded-full border border-[#C49E76]/35 bg-[#FFFDF9] px-4 py-2.5 text-sm focus:border-[#73503C] focus:outline-none"
                   />
                 )}
                 <textarea
@@ -343,10 +343,10 @@ export function CartDrawer() {
                   placeholder="Special cooking instructions (spice level, no onion, etc.)"
                   value={instructions}
                   onChange={(e) => setInstructions(e.target.value)}
-                  className="w-full rounded-2xl bg-[#F7F5F4] px-4 py-2.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+                  className="w-full rounded-2xl border border-[#C49E76]/35 bg-[#FFFDF9] px-4 py-2.5 text-sm focus:border-[#73503C] focus:outline-none"
                 />
                 {error && (
-                  <p className="text-xs font-medium text-red-600 bg-red-50 rounded-xl px-3 py-2">
+                  <p className="text-xs font-medium text-red-700 bg-red-50 rounded-xl px-3 py-2">
                     {error}
                   </p>
                 )}
@@ -357,26 +357,28 @@ export function CartDrawer() {
 
         {/* Footer Actions */}
         {items.length > 0 && !confirmedOrder && (
-          <div className="border-t border-[#2E262A]/10 bg-[#FDEEE0]/45 px-6 py-4 space-y-3">
+          <div className="border-t border-[#C49E76]/25 bg-[#F7EFE5] px-6 py-4 space-y-3">
             <div className="flex items-center justify-between text-base font-semibold">
               <span>Order Total</span>
-              <span className="text-xl text-[#DC843E]">₹{subtotal.toFixed(2)}</span>
+              <span className="font-display text-2xl text-[#73503C]">
+                ₹{subtotal.toFixed(0)}
+              </span>
             </div>
             <div className="grid grid-cols-1 gap-2.5">
               <button
                 type="button"
                 disabled={submitting}
                 onClick={() => submitOrder("whatsapp")}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#DC843E] py-3.5 text-xs font-semibold text-white shadow-sm hover:bg-[#C97330] transition disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#2E1E17] py-3.5 text-xs font-semibold text-[#F7EFE5] shadow-sm hover:bg-[#73503C] transition disabled:opacity-60"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4 text-[#C49E76]" />
                 {submitting ? "Sending..." : "Order via WhatsApp"}
               </button>
               <button
                 type="button"
                 disabled={submitting}
                 onClick={() => submitOrder("online")}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#362B31] py-3 text-xs font-semibold text-white hover:bg-[#2E262A] transition disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#73503C] bg-[#FFFDF9] py-3 text-xs font-semibold text-[#2E1E17] hover:bg-[#C49E76]/25 transition disabled:opacity-60"
               >
                 Place Online Order (Pay at Counter / Delivery)
               </button>

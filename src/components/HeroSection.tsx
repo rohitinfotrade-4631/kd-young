@@ -1,51 +1,120 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, MapPin, MessageCircle, Pause, Play } from "lucide-react";
+import {
+  Armchair,
+  ArrowRight,
+  Coffee,
+  MessageCircle,
+  Star,
+  UtensilsCrossed,
+} from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 
 export function HeroSection({ settings }: { settings: SiteSettings }) {
-  const [paused, setPaused] = useState(false);
   const cleanWa = settings.whatsapp_number.replace(/[^0-9]/g, "");
 
-  return (
-    <section className="relative overflow-hidden bg-[#FFFDFB] pt-24 pb-8 lg:pt-28 lg:pb-10">
-      {/* Soft Asymmetric Radial Peach-Cream Spotlight */}
-      <div className="pointer-events-none absolute -top-24 -right-24 h-[620px] w-[620px] rounded-full peach-radial-glow" />
-      <div className="pointer-events-none absolute top-40 -left-32 h-[360px] w-[360px] rounded-full peach-radial-glow opacity-55" />
+  const pillars = [
+    { icon: UtensilsCrossed, label: "Delicious Cuisine" },
+    { icon: Coffee, label: "Refreshing Drinks" },
+    { icon: Armchair, label: "Cozy Ambience" },
+    { icon: Star, label: "Memorable Moments" },
+  ];
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Editorial Column (~48%) */}
-          <div className="lg:col-span-6 space-y-6">
-            <p className="font-script text-2xl sm:text-3xl text-[#DC843E]">
-              KD Young Cafe &amp; Restaurant
+  return (
+    <section className="relative bg-[#FBF7F1] pt-16">
+      {/* Full-Bleed Blended Hero Banner (matching example image) */}
+      <div className="relative min-h-[560px] lg:min-h-[640px] flex items-center overflow-hidden bg-[#F5ECE1]">
+        {/* Right/Full-bleed Real Restaurant Media (crisp & vibrant on the right) */}
+        <div className="absolute inset-0 lg:left-[30%]">
+          {settings.hero_media_type === "video" ? (
+            <video
+              src={settings.hero_media_url}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover object-center"
+            />
+          ) : (
+            <img
+              src={
+                settings.hero_media_url || "/images/real/interior-seating.jpg"
+              }
+              alt="KD Young Cafe & Restaurant Interior"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[60%_center] contrast-[1.03] saturate-[1.06]"
+            />
+          )}
+          {/* Tight Left-Edge Cream Feather Only (keeps photo sharp & rich) */}
+          <div
+            className="hidden lg:block absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #F5ECE1 0%, rgba(245,236,225,0.92) 14%, rgba(245,236,225,0.45) 30%, rgba(245,236,225,0) 48%)",
+            }}
+          />
+          {/* Mobile readability overlay */}
+          <div className="absolute inset-0 bg-[#F5ECE1]/78 lg:hidden" />
+        </div>
+
+        {/* Subtle Botanical Line-Art Left Margin Accent */}
+        <svg
+          viewBox="0 0 120 220"
+          className="pointer-events-none hidden lg:block absolute left-0 bottom-8 h-48 w-28 text-[#6B442E]/15"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <path d="M10 210 C 30 150, 45 90, 80 20" />
+          <path d="M40 135 C 20 120, 12 100, 26 88 C 40 98, 45 118, 40 135 Z" />
+          <path d="M55 95 C 78 90, 92 72, 82 58 C 66 64, 58 80, 55 95 Z" />
+          <path d="M28 175 C 52 172, 68 158, 60 144 C 42 148, 32 162, 28 175 Z" />
+        </svg>
+
+        {/* Left Editorial Text Stack */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+          <div className="max-w-lg space-y-4">
+            <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#73503C]">
+              <span className="h-px w-7 bg-[#C49E76]" />
+              <span>Good Food · Great Moments</span>
+              <span className="h-px w-7 bg-[#C49E76]" />
+            </div>
+
+            <div className="space-y-1">
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-[60px] font-semibold text-[#2E1E17] leading-[1.03] tracking-[-0.02em]">
+                Welcome to
+                <span className="block mt-0.5">
+                  KD Young
+                  <svg
+                    viewBox="0 0 36 32"
+                    className="inline-block ml-2.5 h-7 w-7 text-[#6B442E] -mt-2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  >
+                    <path d="M18 28 C18 28 4 19 4 10 C4 5.5 7.5 3 11.5 3 C14.5 3 17 5 18 7.5 C19 5 21.5 3 24.5 3 C28.5 3 32 5.5 32 10 C32 19 18 28 18 28 Z" />
+                  </svg>
+                </span>
+              </h1>
+              <p className="font-script text-3xl sm:text-[38px] text-[#6B442E] leading-tight">
+                Cafe &amp; Restaurant
+              </p>
+            </div>
+
+            <p className="text-base sm:text-lg font-semibold text-[#2E1E17] tracking-tight pt-1">
+              Sip. Dine. Unwind.
             </p>
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-[64px] font-medium text-[#2E262A] leading-[1.1] tracking-[-0.015em]">
-              Good Food.{" "}
-              <span className="inline-flex align-middle mx-1 h-10 w-10 sm:h-12 sm:w-12 rounded-full overflow-hidden border-2 border-[#FCE6CE] shadow-sm">
-                <img
-                  src="/images/real/oreo-shakes.jpg"
-                  alt="Signature Shake"
-                  className="h-full w-full object-cover"
-                />
-              </span>
-              Great Moments.
-              <span className="block text-[#DC843E] italic font-normal mt-1">
-                Unforgettable Experiences.
-              </span>
-            </h1>
-
-            <p className="max-w-lg text-base text-[#6E696C] leading-relaxed">
+            <p className="max-w-md text-sm sm:text-[15px] text-[#5E4D44] leading-relaxed">
               {settings.hero_subheadline}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-3 flex flex-wrap items-center gap-3">
               <Link
                 href="/menu"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#DC843E] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(220,132,62,0.3)] hover:bg-[#C97330] transition"
+                className="inline-flex items-center gap-2 rounded-full bg-[#6B442E] px-7 py-3.5 text-xs font-semibold text-[#F7EFE5] shadow-[0_12px_28px_rgba(107,68,46,0.28)] hover:bg-[#2E1E17] transition"
               >
                 Explore Our Menu
                 <ArrowRight className="h-4 w-4" />
@@ -57,127 +126,35 @@ export function HeroSection({ settings }: { settings: SiteSettings }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F7F5F4] px-6 py-3.5 text-sm font-semibold text-[#2E262A] hover:bg-[#FCE6CE] transition"
+                className="inline-flex items-center gap-2 rounded-full border border-[#6B442E]/40 bg-[#FFFDF9]/90 px-5 py-3.5 text-xs font-semibold text-[#2E1E17] hover:bg-[#F7EFE5] transition"
               >
-                <MessageCircle className="h-4 w-4 text-[#DC843E]" />
+                <MessageCircle className="h-4 w-4 text-[#6B442E]" />
                 Order on WhatsApp
               </a>
-
-              <a
-                href="#visit"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6E696C] hover:text-[#DC843E] transition px-2"
-              >
-                <MapPin className="h-4 w-4 text-[#DC843E]" />
-                Visit Our Cafe
-              </a>
-            </div>
-
-            <div className="pt-3 flex items-center gap-4 text-xs text-[#6E696C]">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDEEE0] px-3.5 py-1.5 font-semibold text-[#2E262A]">
-                ★ {settings.rating} ({settings.review_count} Google Reviews)
-              </span>
-              <span>Nihal Singh Wala · {settings.opening_hours}</span>
-            </div>
-          </div>
-
-          {/* Right Real Restaurant Visual Showcase (~52%) */}
-          <div className="lg:col-span-6 relative">
-            <div className={`relative mx-auto max-w-lg hero-float ${paused ? "paused" : ""}`}>
-              <div className="overflow-hidden rounded-[28px] shadow-[0_28px_70px_rgba(46,38,42,0.14)] bg-white p-2.5">
-                {settings.hero_media_type === "video" ? (
-                  <video
-                    src={settings.hero_media_url}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-[420px] sm:h-[470px] w-full rounded-[22px] object-cover"
-                  />
-                ) : (
-                  <img
-                    src={
-                      settings.hero_media_url ||
-                      "/images/real/interior-seating.jpg"
-                    }
-                    alt="KD Young Cafe & Restaurant Yellow Seating and Golden Partitions"
-                    fetchPriority="high"
-                    className="h-[420px] sm:h-[470px] w-full rounded-[22px] object-cover"
-                  />
-                )}
-              </div>
-
-              {/* Overlapping Real Exterior Card */}
-              <div className="hidden sm:block absolute -bottom-4 -left-6 w-40 rounded-2xl bg-white p-2 shadow-[0_20px_45px_rgba(46,38,42,0.14)]">
-                <img
-                  src="/images/real/exterior-facade.jpg"
-                  alt="KD Young Cafe Exterior"
-                  className="h-28 w-full rounded-xl object-cover"
-                />
-                <p className="mt-2 px-1 text-[11px] font-semibold text-[#2E262A] truncate">
-                  Guru Gobind Colony
-                </p>
-              </div>
-
-              {/* Overlapping Real Sizzler Card */}
-              <div className="hidden sm:block absolute -top-5 -right-5 w-36 rounded-2xl bg-white p-2 shadow-[0_20px_45px_rgba(46,38,42,0.14)]">
-                <img
-                  src="/images/real/cheesy-sizzler.jpg"
-                  alt="Cheesy Sizzler"
-                  className="h-24 w-full rounded-xl object-cover"
-                />
-                <p className="mt-1.5 px-1 text-[11px] font-semibold text-[#DC843E]">
-                  Freshly Served
-                </p>
-              </div>
-
-              {/* Accessible Motion Toggle */}
-              {settings.hero_media_type !== "video" && (
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  className="absolute bottom-5 right-5 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-medium text-[#2E262A] shadow-sm hover:bg-white transition"
-                  aria-label={paused ? "Play float animation" : "Pause float animation"}
-                >
-                  {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-                  {paused ? "Play" : "Pause"}
-                </button>
-              )}
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Center Circular Rotating Scroll Cue */}
-        <div className="mt-4 flex justify-center">
-          <a
-            href="#welcome"
-            aria-label="Scroll to explore"
-            className="relative flex h-20 w-20 items-center justify-center group"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              className="h-20 w-20 spin-slow text-[#6E696C]"
-            >
-              <defs>
-                <path
-                  id="circleTextPath"
-                  d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
-                />
-              </defs>
-              <text
-                fontSize="8.5"
-                fontWeight="600"
-                letterSpacing="2.2"
-                fill="currentColor"
+      {/* Floating 4-Pillar Feature Strip Overlapping Bottom of Hero */}
+      <div className="relative z-20 mx-auto max-w-5xl px-4 sm:px-6 -mt-9">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#C49E76]/30 rounded-2xl bg-[#FFFDF9] border border-[#C49E76]/30 shadow-[0_18px_45px_rgba(46,30,23,0.1)]">
+          {pillars.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className="flex items-center justify-center gap-3 px-4 py-4 sm:py-5"
               >
-                <textPath href="#circleTextPath">
-                  EXPLORE KD YOUNG • FRESH FOOD •
-                </textPath>
-              </text>
-            </svg>
-            <span className="absolute flex h-11 w-11 items-center justify-center rounded-full bg-[#362B31] text-white shadow-md group-hover:bg-[#DC843E] transition">
-              <ArrowDown className="h-4 w-4" />
-            </span>
-          </a>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F7EFE5] text-[#6B442E] shrink-0">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-xs sm:text-sm font-medium text-[#2E1E17] leading-tight">
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

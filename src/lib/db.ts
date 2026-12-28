@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type {
@@ -12,12 +13,17 @@ import type {
   SiteSettings,
 } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), "kdyoung-data")
+  : path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "kdyoung.db");
 
-let dbInstance: DatabaseSync | null = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type SqliteDb = any;
+let dbInstance: SqliteDb | null = null;
 
-export function getDb(): DatabaseSync {
+export function getDb(): SqliteDb {
   if (dbInstance) return dbInstance;
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -31,7 +37,7 @@ export function getDb(): DatabaseSync {
   return db;
 }
 
-function initSchema(db: DatabaseSync) {
+function initSchema(db: SqliteDb) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS site_settings (
       key TEXT PRIMARY KEY,
@@ -136,7 +142,7 @@ function initSchema(db: DatabaseSync) {
   `);
 }
 
-function seedDatabase(db: DatabaseSync) {
+function seedDatabase(db: SqliteDb) {
   const existingSettings = db
     .prepare("SELECT COUNT(*) as cnt FROM site_settings")
     .get() as { cnt: number };
@@ -288,7 +294,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 150,
         sizes: [{ label: "Single", price: 150 }, { label: "Loaded Cheese", price: 185 }],
         dietary: "veg",
-        image: "/images/food/burger.jpg",
+        image: "/images/food/paneer-burger.jpg",
         badge: "Chef's Pick",
         featured: 1,
         bestseller: 1,
@@ -301,7 +307,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 165,
         sizes: [{ label: "Single", price: 165 }, { label: "Double Fillet", price: 225 }],
         dietary: "non-veg",
-        image: "/images/food/burger.jpg",
+        image: "/images/food/chicken-burger.jpg",
         badge: "Best Seller",
         featured: 1,
         bestseller: 1,
@@ -314,7 +320,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 140,
         sizes: [{ label: "Veg", price: 140 }, { label: "Chicken", price: 185 }],
         dietary: "veg",
-        image: "/images/food/burger.jpg",
+        image: "/images/food/cheese-burger.jpg",
         badge: "",
         featured: 0,
         bestseller: 0,
@@ -341,7 +347,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 260,
         sizes: [{ label: "Regular (7\")", price: 260 }, { label: "Medium (10\")", price: 410 }, { label: "Large (12\")", price: 540 }],
         dietary: "veg",
-        image: "/images/food/pizza.jpg",
+        image: "/images/food/tandoori-pizza.jpg",
         badge: "Signature",
         featured: 1,
         bestseller: 1,
@@ -367,7 +373,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 180,
         sizes: [{ label: "Regular (7\")", price: 180 }, { label: "Medium (10\")", price: 310 }, { label: "Large (12\")", price: 420 }],
         dietary: "veg",
-        image: "/images/food/pizza.jpg",
+        image: "/images/food/margherita-pizza.jpg",
         badge: "",
         featured: 0,
         bestseller: 0,
@@ -407,7 +413,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 160,
         sizes: [{ label: "Single", price: 160 }, { label: "Jumbo", price: 210 }],
         dietary: "non-veg",
-        image: "/images/food/sandwich-wrap.jpg",
+        image: "/images/food/chicken-wrap.jpg",
         badge: "Best Seller",
         featured: 0,
         bestseller: 1,
@@ -447,7 +453,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 210,
         sizes: [{ label: "6 Pcs", price: 210 }, { label: "12 Pcs", price: 390 }],
         dietary: "non-veg",
-        image: "/images/food/fried-chicken.jpg",
+        image: "/images/food/chicken-wings.jpg",
         badge: "Chef's Pick",
         featured: 0,
         bestseller: 1,
@@ -461,7 +467,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 195,
         sizes: [{ label: "Veg", price: 195 }, { label: "Chicken", price: 240 }],
         dietary: "veg",
-        image: "/images/food/pasta.jpg",
+        image: "/images/food/alfredo-pasta.jpg",
         badge: "Popular",
         featured: 1,
         bestseller: 1,
@@ -569,7 +575,7 @@ function seedDatabase(db: DatabaseSync) {
         price: 110,
         sizes: [{ label: "Regular", price: 110 }],
         dietary: "veg",
-        image: "/images/food/coffee.jpg",
+        image: "/images/food/mint-mojito.jpg",
         badge: "",
         featured: 0,
         bestseller: 0,

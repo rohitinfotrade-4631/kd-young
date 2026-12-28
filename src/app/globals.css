@@ -1,23 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #FFFDFB;
-  --peach-glow: #FCE6CE;
-  --peach-soft: #FDEEE0;
-  --orange: #DC843E;
-  --orange-hover: #C97330;
-  --espresso: #2E262A;
-  --plum-dark: #362B31;
-  --taupe: #6E696C;
-  --neutral-pill: #F7F5F4;
+  --cream: #F7EFE5;
+  --cream-light: #FBF7F1;
+  --card-white: #FFFDF9;
+  --latte: #C49E76;
+  --mocha: #73503C;
+  --espresso: #2E1E17;
+  --espresso-deep: #1E130E;
+  --taupe: #6E5D53;
 }
 
 @theme inline {
-  --color-canvas: #FFFDFB;
-  --color-orange-brand: #DC843E;
-  --color-espresso-brand: #2E262A;
-  --color-plum-brand: #362B31;
-  --color-taupe-brand: #6E696C;
+  --color-canvas: #FBF7F1;
+  --color-mocha-brand: #73503C;
+  --color-latte-brand: #C49E76;
+  --color-espresso-brand: #2E1E17;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-script: var(--font-satisfy), cursive;
@@ -28,7 +26,7 @@ html {
 }
 
 body {
-  background-color: var(--canvas);
+  background-color: var(--cream-light);
   color: var(--espresso);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -42,28 +40,53 @@ body {
   font-family: var(--font-script);
 }
 
-/* Soft radial peach-cream glow behind hero & focal items */
-.peach-radial-glow {
+/* Soft Mocha & Cream radial glow */
+.mocha-radial-glow {
   background: radial-gradient(
     circle,
-    rgba(252, 230, 206, 0.85) 0%,
-    rgba(253, 238, 224, 0.45) 42%,
-    rgba(255, 253, 251, 0) 72%
+    rgba(196, 158, 118, 0.34) 0%,
+    rgba(247, 239, 229, 0.55) 45%,
+    rgba(251, 247, 241, 0) 74%
   );
 }
 
-/* Whisper-soft Dribbble-style card shadow */
+/* Premium Mocha & Cream food card */
 .card-luxury {
-  background-color: #FFFFFF;
-  border-radius: 18px;
-  box-shadow: 0 18px 45px rgba(46, 38, 42, 0.055);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: #FFFDF9;
+  border-radius: 20px;
+  border: 1px solid rgba(196, 158, 118, 0.22);
+  box-shadow: 0 16px 40px rgba(46, 30, 23, 0.06);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
 }
 
 .card-luxury:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 55px rgba(220, 132, 62, 0.14);
+  transform: translateY(-6px);
+  border-color: rgba(115, 80, 60, 0.45);
+  box-shadow: 0 26px 58px rgba(46, 30, 23, 0.13);
+}
+
+/* Loader bar animation */
+@keyframes loaderBar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Plate reveal transition */
+@keyframes plateReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* Smooth hero image float */
@@ -102,17 +125,27 @@ body {
   }
 }
 
+/* Hide horizontal scrollbar on tab bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFFDFB;
+  background: #FBF7F1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DC843E;
+  background: #73503C;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C97330;
+  background: #2E1E17;
 }

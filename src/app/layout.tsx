@@ -3,6 +3,7 @@ import { Playfair_Display, Plus_Jakarta_Sans, Satisfy } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/CartProvider";
 import { CartDrawer } from "@/components/CartDrawer";
+import { PageLoader } from "@/components/PageLoader";
 import { getSiteSettings } from "@/lib/db";
 
 const playfair = Playfair_Display({
@@ -80,9 +81,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${playfair.variable} ${plusJakarta.variable} ${satisfy.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FFFDFB] text-[#2E262A]">
+      <body className="min-h-full flex flex-col bg-[#FBF7F1] text-[#2E1E17]">
+        <PageLoader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

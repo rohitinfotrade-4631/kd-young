@@ -24,22 +24,22 @@ export default async function MenuPage({
   const items = getMenuItems(true);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDFB]">
+    <div className="min-h-screen flex flex-col bg-[#FBF7F1]">
       <Navbar
         businessName={settings.business_name}
         whatsappNumber={settings.whatsapp_number}
       />
 
-      <section className="relative overflow-hidden bg-[#FFFDFB] pt-32 pb-12 text-center">
-        <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-[380px] w-[580px] rounded-full peach-radial-glow opacity-80" />
+      <section className="relative overflow-hidden bg-[#FBF7F1] pt-32 pb-12 text-center">
+        <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-[380px] w-[580px] rounded-full mocha-radial-glow opacity-80" />
         <div className="relative mx-auto max-w-4xl px-4">
-          <p className="font-script text-2xl text-[#DC843E]">
+          <p className="font-script text-2xl text-[#73503C]">
             Freshly Prepared to Order
           </p>
-          <h1 className="font-display text-5xl sm:text-6xl font-medium text-[#2E262A] mt-1">
+          <h1 className="font-display text-5xl sm:text-6xl font-medium text-[#2E1E17] mt-1">
             Our Complete Menu
           </h1>
-          <p className="mt-3 text-sm text-[#6E696C] max-w-xl mx-auto">
+          <p className="mt-3 text-sm text-[#6E5D53] max-w-xl mx-auto">
             Browse by category, filter Veg / Non-Veg, choose sizes, and order
             instantly via WhatsApp or online checkout.
           </p>

@@ -58,92 +58,134 @@ export function MenuBrowser({
   };
 
   return (
-    <div className="space-y-8">
-      {/* Search & Filter Controls */}
-      <div className="rounded-3xl bg-white p-6 shadow-[0_18px_45px_rgba(46,38,42,0.055)] space-y-5">
-        <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+    <div className="space-y-9">
+      {/* Mocha & Cream Search, Dietary Indicator & Category Tabs Panel */}
+      <div className="rounded-[24px] bg-[#FFFDF9] p-5 sm:p-7 shadow-[0_18px_45px_rgba(46,30,23,0.06)] border border-[#C49E76]/25 space-y-6">
+        <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#6E696C]" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#73503C]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search burgers, tandoori pizza, Oreo shake, chaap, air-fried bowl..."
-              className="w-full rounded-full bg-[#F7F5F4] pl-11 pr-4 py-3 text-sm text-[#2E262A] placeholder:text-[#A09B9E] focus:bg-white focus:ring-2 focus:ring-[#DC843E]/40 focus:outline-none"
+              placeholder="Search dishes, burgers, pizzas, shakes, chaap..."
+              className="w-full rounded-full border border-[#C49E76]/35 bg-[#FBF7F1] pl-11 pr-10 py-3 text-sm text-[#2E1E17] placeholder:text-[#6E5D53]/65 focus:border-[#73503C] focus:bg-white focus:ring-2 focus:ring-[#C49E76]/25 focus:outline-none transition"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#6E5D53] hover:bg-[#F7EFE5] hover:text-[#2E1E17]"
+                aria-label="Clear search"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { id: "all", label: "All" },
-                { id: "veg", label: "Veg Only" },
-                { id: "non-veg", label: "Non-Veg" },
-              ] as const
-            ).map((d) => (
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center rounded-full bg-[#F7EFE5] p-1 border border-[#C49E76]/25">
               <button
-                key={d.id}
                 type="button"
-                onClick={() => setDietaryFilter(d.id)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-                  dietaryFilter === d.id
-                    ? "bg-[#362B31] text-white"
-                    : "bg-[#F7F5F4] text-[#6E696C] hover:bg-[#FCE6CE] hover:text-[#2E262A]"
+                onClick={() => setDietaryFilter("all")}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  dietaryFilter === "all"
+                    ? "bg-[#2E1E17] text-[#F7EFE5] shadow-xs"
+                    : "text-[#6E5D53] hover:text-[#2E1E17]"
                 }`}
               >
-                {d.label}
+                All
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() => setDietaryFilter("veg")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  dietaryFilter === "veg"
+                    ? "bg-emerald-700 text-white shadow-xs"
+                    : "text-[#6E5D53] hover:text-[#2E1E17]"
+                }`}
+              >
+                <span className="inline-flex h-3 w-3 items-center justify-center rounded-[2px] border border-current">
+                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                </span>
+                Veg
+              </button>
+              <button
+                type="button"
+                onClick={() => setDietaryFilter("non-veg")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  dietaryFilter === "non-veg"
+                    ? "bg-red-700 text-white shadow-xs"
+                    : "text-[#6E5D53] hover:text-[#2E1E17]"
+                }`}
+              >
+                <span className="inline-flex h-3 w-3 items-center justify-center rounded-[2px] border border-current">
+                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                </span>
+                Non-Veg
+              </button>
+            </div>
 
             <button
               type="button"
               onClick={() => setOnlyBestsellers((b) => !b)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition ${
                 onlyBestsellers
-                  ? "bg-[#DC843E] text-white"
-                  : "bg-[#F7F5F4] text-[#6E696C] hover:bg-[#FCE6CE] hover:text-[#2E262A]"
+                  ? "border-[#73503C] bg-[#73503C] text-[#F7EFE5] shadow-xs"
+                  : "border-[#C49E76]/40 bg-[#FBF7F1] text-[#6E5D53] hover:border-[#73503C] hover:text-[#2E1E17]"
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 text-[#C49E76]" />
               Best Sellers
             </button>
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          <button
-            type="button"
-            onClick={() => setSelectedCat("all")}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
-              selectedCat === "all"
-                ? "bg-[#DC843E] text-white"
-                : "bg-[#F7F5F4] text-[#6E696C] hover:bg-[#FCE6CE] hover:text-[#2E262A]"
-            }`}
-          >
-            All Categories ({items.length})
-          </button>
-          {categories.map((cat) => (
+        <div className="border-t border-[#C49E76]/20 pt-5 flex flex-col gap-3">
+          <div className="flex items-center justify-between text-xs text-[#6E5D53]">
+            <span className="font-semibold uppercase tracking-[0.18em] text-[#73503C]">
+              Categories
+            </span>
+            <span>
+              Showing <strong className="text-[#2E1E17]">{filtered.length}</strong>{" "}
+              {filtered.length === 1 ? "dish" : "dishes"}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
             <button
-              key={cat.id}
               type="button"
-              onClick={() => setSelectedCat(cat.slug)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
-                selectedCat === cat.slug
-                  ? "bg-[#DC843E] text-white"
-                  : "bg-[#F7F5F4] text-[#6E696C] hover:bg-[#FCE6CE] hover:text-[#2E262A]"
+              onClick={() => setSelectedCat("all")}
+              className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+                selectedCat === "all"
+                  ? "bg-[#2E1E17] text-[#F7EFE5] shadow-sm"
+                  : "bg-[#F7EFE5] text-[#6E5D53] hover:bg-[#C49E76]/30 hover:text-[#2E1E17]"
               }`}
             >
-              {cat.name}
+              All ({items.length})
             </button>
-          ))}
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCat(cat.slug)}
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  selectedCat === cat.slug
+                    ? "bg-[#2E1E17] text-[#F7EFE5] shadow-sm"
+                    : "bg-[#F7EFE5] text-[#6E5D53] hover:bg-[#C49E76]/30 hover:text-[#2E1E17]"
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Results Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl bg-white p-12 text-center shadow-[0_18px_45px_rgba(46,38,42,0.055)]">
-          <p className="font-display text-2xl text-[#2E262A]">
+        <div className="rounded-3xl bg-[#FFFDF9] p-12 text-center border border-[#C49E76]/25">
+          <p className="font-display text-2xl text-[#2E1E17]">
             No dishes match your filter
           </p>
           <button
@@ -153,7 +195,7 @@ export function MenuBrowser({
               setOnlyBestsellers(false);
               setQuery("");
             }}
-            className="mt-4 rounded-full bg-[#DC843E] px-6 py-2.5 text-xs font-semibold text-white"
+            className="mt-4 rounded-full bg-[#2E1E17] px-6 py-2.5 text-xs font-semibold text-[#F7EFE5]"
           >
             Reset Filters
           </button>
@@ -169,19 +211,19 @@ export function MenuBrowser({
       {/* Product Detail Modal */}
       {detailItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E262A]/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E130E]/65 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-2xl overflow-hidden rounded-[28px] bg-[#FFFDFB] shadow-2xl grid grid-cols-1 sm:grid-cols-2">
+          <div className="relative w-full max-w-2xl overflow-hidden rounded-[28px] bg-[#FBF7F1] shadow-2xl grid grid-cols-1 sm:grid-cols-2 border border-[#C49E76]/35">
             <button
               onClick={() => setDetailItem(null)}
-              className="absolute top-4 right-4 z-10 rounded-full bg-white/90 p-2 text-[#2E262A] shadow-sm hover:bg-white"
+              className="absolute top-4 right-4 z-10 rounded-full bg-white/90 p-2 text-[#2E1E17] shadow-sm hover:bg-white"
               aria-label="Close product details"
             >
               <X className="h-4 w-4" />
             </button>
-            <div className="aspect-square sm:aspect-auto bg-[#FDEEE0]/50">
+            <div className="aspect-square sm:aspect-auto bg-[#F7EFE5]">
               <img
                 src={detailItem.image_url}
                 alt={detailItem.name}
@@ -190,13 +232,13 @@ export function MenuBrowser({
             </div>
             <div className="p-7 flex flex-col justify-between space-y-4">
               <div>
-                <p className="font-script text-xl text-[#DC843E]">
+                <p className="font-script text-xl text-[#73503C]">
                   {detailItem.category_name}
                 </p>
-                <h3 className="font-display text-3xl font-medium text-[#2E262A] mt-1">
+                <h3 className="font-display text-3xl font-medium text-[#2E1E17] mt-1">
                   {detailItem.name}
                 </h3>
-                <p className="mt-3 text-sm text-[#6E696C] leading-relaxed">
+                <p className="mt-3 text-sm text-[#6E5D53] leading-relaxed">
                   {detailItem.description}
                 </p>
                 {(() => {
@@ -207,7 +249,7 @@ export function MenuBrowser({
                     if (parsed.length <= 1) return null;
                     return (
                       <div className="mt-4 space-y-2">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#2E262A]">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#2E1E17]">
                           Choose Size / Option
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -218,8 +260,8 @@ export function MenuBrowser({
                               onClick={() => setDetailSize(sz)}
                               className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                                 detailSize?.label === sz.label
-                                  ? "bg-[#362B31] text-white"
-                                  : "bg-[#F7F5F4] text-[#6E696C]"
+                                  ? "bg-[#2E1E17] text-[#F7EFE5]"
+                                  : "bg-[#F7EFE5] text-[#6E5D53]"
                               }`}
                             >
                               {sz.label} — ₹{sz.price}
@@ -233,9 +275,9 @@ export function MenuBrowser({
                   }
                 })()}
               </div>
-              <div className="border-t border-[#2E262A]/10 pt-4 flex items-center justify-between gap-4">
-                <span className="text-2xl font-semibold text-[#DC843E]">
-                  ₹{(detailSize ? detailSize.price : detailItem.price).toFixed(2)}
+              <div className="border-t border-[#C49E76]/25 pt-4 flex items-center justify-between gap-4">
+                <span className="font-display text-3xl font-semibold text-[#73503C]">
+                  ₹{(detailSize ? detailSize.price : detailItem.price).toFixed(0)}
                 </span>
                 <button
                   type="button"
@@ -250,7 +292,7 @@ export function MenuBrowser({
                     });
                     setDetailItem(null);
                   }}
-                  className="rounded-full bg-[#DC843E] px-6 py-3 text-xs font-semibold text-white hover:bg-[#C97330] transition"
+                  className="rounded-full bg-[#2E1E17] px-6 py-3 text-xs font-semibold text-[#F7EFE5] hover:bg-[#73503C] transition"
                 >
                   Add to Order
                 </button>

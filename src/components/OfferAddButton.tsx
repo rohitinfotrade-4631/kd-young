@@ -29,9 +29,9 @@ export function OfferAddButton({
           image_url: imageUrl,
         })
       }
-      className="inline-flex items-center gap-2 rounded-full bg-[#DC843E] px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#C97330] transition"
+      className="inline-flex items-center gap-2 rounded-full bg-[#2E1E17] px-5 py-2.5 text-xs font-semibold text-[#F7EFE5] shadow-sm hover:bg-[#73503C] transition"
     >
-      <ShoppingBag className="h-3.5 w-3.5" />
+      <ShoppingBag className="h-3.5 w-3.5 text-[#C49E76]" />
       Order Combo
     </button>
   );

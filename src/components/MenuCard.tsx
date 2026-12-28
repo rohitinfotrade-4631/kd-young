@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ShoppingBag, Sparkles } from "lucide-react";
+import { Plus, ShoppingBag, Sparkles } from "lucide-react";
 import type { MenuItem, MenuSize } from "@/lib/types";
 import { useCart } from "./CartProvider";
 
@@ -26,26 +26,33 @@ export function MenuCard({
   const activePrice = selectedSize ? selectedSize.price : item.price;
 
   return (
-    <article className="card-luxury flex flex-col p-5">
-      {/* Top Image Frame */}
+    <article className="card-luxury group flex flex-col p-4 sm:p-5">
+      {/* Top Image Frame with Smooth Hover Reveal */}
       <div
-        className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#FDEEE0]/40 cursor-pointer"
+        className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F7EFE5] cursor-pointer"
         onClick={() => onSelect?.(item)}
       >
         <img
           src={item.image_url}
           alt={item.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E130E]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-        {/* Veg / Non-Veg pill */}
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold shadow-xs">
+        {/* FSSAI-style Veg / Non-Veg indicator pill */}
+        <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-[#FFFDF9]/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-semibold shadow-xs">
           <span
-            className={`inline-block h-2 w-2 rounded-full ${
-              item.dietary === "veg" ? "bg-emerald-600" : "bg-red-600"
+            className={`inline-flex h-3 w-3 items-center justify-center rounded-[2px] border ${
+              item.dietary === "veg" ? "border-emerald-700" : "border-red-700"
             }`}
-          />
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                item.dietary === "veg" ? "bg-emerald-700" : "bg-red-700"
+              }`}
+            />
+          </span>
           <span
             className={
               item.dietary === "veg" ? "text-emerald-800" : "text-red-800"
@@ -56,27 +63,29 @@ export function MenuCard({
         </div>
 
         {(item.badge || item.is_bestseller === 1) && (
-          <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#DC843E] px-3 py-1 text-[10px] font-semibold text-white shadow-xs">
-            <Sparkles className="h-3 w-3" />
+          <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#2E1E17]/92 backdrop-blur-xs px-3 py-1 text-[10px] font-semibold text-[#F7EFE5] shadow-xs">
+            <Sparkles className="h-2.5 w-2.5 text-[#C49E76]" />
             {item.badge || "Best Seller"}
           </div>
         )}
       </div>
 
       {/* Bottom Editorial Details */}
-      <div className="flex flex-1 flex-col pt-5">
-        <span className="text-[11px] font-medium text-[#DC843E]">
-          {item.category_name}
-        </span>
+      <div className="flex flex-1 flex-col pt-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C49E76]">
+            {item.category_name}
+          </span>
+        </div>
 
         <h3
           onClick={() => onSelect?.(item)}
-          className="font-display text-2xl font-medium text-[#2E262A] leading-snug mt-1 cursor-pointer hover:text-[#DC843E] transition"
+          className="font-display text-2xl font-medium text-[#2E1E17] leading-snug mt-1 cursor-pointer group-hover:text-[#73503C] transition"
         >
           {item.name}
         </h3>
 
-        <p className="mt-2 text-sm text-[#6E696C] line-clamp-2 leading-relaxed">
+        <p className="mt-2 text-sm text-[#6E5D53] line-clamp-2 leading-relaxed">
           {item.description}
         </p>
 
@@ -89,8 +98,8 @@ export function MenuCard({
                 onClick={() => setSelectedSize(sz)}
                 className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
                   selectedSize?.label === sz.label
-                    ? "bg-[#362B31] text-white"
-                    : "bg-[#F7F5F4] text-[#6E696C] hover:bg-[#FCE6CE] hover:text-[#2E262A]"
+                    ? "bg-[#2E1E17] text-[#F7EFE5]"
+                    : "bg-[#F7EFE5] text-[#6E5D53] hover:bg-[#C49E76]/30 hover:text-[#2E1E17]"
                 }`}
               >
                 {sz.label}
@@ -99,10 +108,10 @@ export function MenuCard({
           </div>
         )}
 
-        {/* Bottom Split Row: Orange Price Left + Circular Bag Button Right */}
-        <div className="mt-auto pt-5 flex items-center justify-between">
-          <span className="text-lg font-semibold text-[#DC843E]">
-            ₹{activePrice.toFixed(2)}
+        {/* Bottom Split Row: Mocha Price Left + Interactive Add Pill Right */}
+        <div className="mt-auto pt-5 flex items-center justify-between border-t border-[#C49E76]/15">
+          <span className="font-display text-2xl font-semibold text-[#73503C]">
+            ₹{activePrice.toFixed(0)}
           </span>
           <button
             type="button"
@@ -116,10 +125,12 @@ export function MenuCard({
                 image_url: item.image_url,
               })
             }
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F7F5F4] text-[#2E262A] hover:bg-[#DC843E] hover:text-white transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#F7EFE5] px-4 py-2 text-xs font-semibold text-[#2E1E17] hover:bg-[#2E1E17] hover:text-[#F7EFE5] transition"
             aria-label={`Add ${item.name} to order`}
           >
-            <ShoppingBag className="h-4 w-4" />
+            <Plus className="h-3.5 w-3.5" />
+            <span>Add</span>
+            <ShoppingBag className="h-3.5 w-3.5 ml-0.5 text-[#73503C] group-hover:text-current" />
           </button>
         </div>
       </div>

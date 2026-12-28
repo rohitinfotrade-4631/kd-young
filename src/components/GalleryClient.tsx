@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import type { GalleryItem } from "@/lib/types";
 
 const FILTERS = [
@@ -60,8 +60,8 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
             }}
             className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
               filter === f
-                ? "bg-[#DC843E] text-white shadow-sm"
-                : "bg-white text-[#6E696C] shadow-xs hover:bg-[#FCE6CE] hover:text-[#2E262A]"
+                ? "bg-[#2E1E17] text-[#F7EFE5] shadow-sm"
+                : "bg-[#FFFDF9] text-[#6E5D53] border border-[#C49E76]/25 hover:bg-[#F7EFE5] hover:text-[#2E1E17]"
             }`}
           >
             {f}
@@ -69,49 +69,55 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
         ))}
       </div>
 
-      {/* Masonry Grid */}
+      {/* Balanced Uniform Grid (Zero empty column gaps) */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl bg-white p-12 text-center text-sm text-[#6E696C] shadow-[0_18px_45px_rgba(46,38,42,0.055)]">
+        <div className="rounded-3xl bg-[#FFFDF9] border border-[#C49E76]/25 p-12 text-center text-sm text-[#6E5D53]">
           No media in this category yet. Upload photos or videos from the Admin
           Dashboard.
         </div>
       ) : (
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {filtered.map((item, idx) => (
             <div
               key={item.id}
               onClick={() => setActiveIndex(idx)}
-              className="group relative break-inside-avoid overflow-hidden rounded-2xl bg-white p-2 shadow-[0_18px_45px_rgba(46,38,42,0.06)] cursor-pointer"
+              className="card-luxury group overflow-hidden p-3.5 cursor-pointer flex flex-col"
             >
-              {item.media_type === "video" ? (
-                <div className="relative overflow-hidden rounded-xl">
-                  <video
-                    src={item.media_url}
-                    muted
-                    playsInline
-                    className="w-full object-cover"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#DC843E] text-white">
-                      <Play className="h-6 w-6 ml-0.5" />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F7EFE5]">
+                {item.media_type === "video" ? (
+                  <>
+                    <video
+                      src={item.media_url}
+                      muted
+                      playsInline
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#1E130E]/35">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#C49E76] text-[#1E130E] shadow-lg">
+                        <Play className="h-6 w-6 ml-0.5" />
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="overflow-hidden rounded-xl">
+                  </>
+                ) : (
                   <img
                     src={item.media_url}
                     alt={item.title}
                     loading="lazy"
-                    className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                </div>
-              )}
-              <div className="px-2 pt-3 pb-1">
-                <span className="text-[11px] font-medium text-[#DC843E]">
+                )}
+
+                <span className="absolute top-3 left-3 rounded-full bg-[#FFFDF9]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#73503C] shadow-xs">
                   {item.category}
                 </span>
-                <p className="font-display text-lg font-medium text-[#2E262A]">
+
+                <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1E130E]/75 text-[#F7EFE5] opacity-0 group-hover:opacity-100 transition">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </div>
+
+              <div className="px-1.5 pt-3.5 pb-1">
+                <p className="font-display text-xl font-medium text-[#2E1E17] group-hover:text-[#73503C] transition line-clamp-1">
                   {item.title}
                 </p>
               </div>
@@ -123,7 +129,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
       {/* Fullscreen Lightbox */}
       {activeItem && activeIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E262A]/90 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E130E]/92 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
@@ -172,13 +178,13 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
               <img
                 src={activeItem.media_url}
                 alt={activeItem.title}
-                className="max-h-[78vh] w-auto mx-auto object-contain rounded-2xl"
+                className="max-h-[78vh] w-auto mx-auto object-contain rounded-2xl border border-[#C49E76]/40"
               />
             )}
-            <p className="mt-4 font-display text-2xl text-white">
+            <p className="mt-4 font-display text-2xl text-[#F7EFE5]">
               {activeItem.title}
             </p>
-            <p className="text-xs font-medium text-[#FCE6CE] mt-1">
+            <p className="text-xs font-medium text-[#C49E76] mt-1">
               {activeItem.category}
             </p>
           </div>
