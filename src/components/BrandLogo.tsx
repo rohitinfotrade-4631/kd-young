@@ -1,7 +1,7 @@
 import React from "react";
 
 export function BrandEmblem({
-  className = "h-11 w-11",
+  className = "h-12 w-12",
 }: {
   className?: string;
   variant?: "light" | "dark";
@@ -10,7 +10,7 @@ export function BrandEmblem({
     <img
       src="/images/real/kd-logo-mocha.png"
       alt="KD Young Cafe & Restaurant Logo"
-      className={`${className} rounded-full object-cover shadow-sm ring-1 ring-[#C49E76]/50`}
+      className={`${className} rounded-full object-cover object-center shadow-sm ring-2 ring-[#C49E76]/60 bg-[#73503C]`}
     />
   );
 }
@@ -29,7 +29,7 @@ export function BrandLogo({
     <div className="inline-flex items-center gap-3 group">
       <BrandEmblem
         variant={variant}
-        className="h-11 w-11 sm:h-12 sm:w-12 shrink-0 transition-transform duration-300 group-hover:scale-105"
+        className="h-12 w-12 sm:h-[52px] sm:w-[52px] shrink-0 transition-transform duration-300 group-hover:scale-105"
       />
       <div className="leading-none">
         <p

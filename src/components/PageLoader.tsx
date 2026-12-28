@@ -33,7 +33,7 @@ export function PageLoader() {
       aria-hidden="true"
     >
       <div className="flex flex-col items-center gap-5 px-6 text-center">
-        <BrandEmblem variant="dark" className="h-16 w-16 shadow-xl" />
+        <BrandEmblem variant="dark" className="h-24 w-24 shadow-xl" />
         <div>
           <p className="font-display text-3xl sm:text-4xl font-medium tracking-[0.14em] text-[#F7EFE5]">
             KD YOUNG
