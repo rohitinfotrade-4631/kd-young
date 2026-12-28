@@ -85,18 +85,18 @@ export function Navbar({
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#C86D2D] px-5 py-2.5 text-xs font-semibold text-[#FFFDF9] shadow-sm hover:bg-[#A9561D] transition"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#F7EFE5]" />
+              <MessageCircle className="h-3.5 w-3.5 text-[#F5ECE0]" />
               Order / Reserve
             </a>
 
             <button
               onClick={openCart}
-              className="relative inline-flex items-center gap-1.5 rounded-full border border-[#C49E76]/60 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-[#2E1E17] hover:bg-[#F7EFE5] transition"
+              className="relative inline-flex items-center gap-1.5 rounded-full border border-[#E0A12E]/60 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-[#26221E] hover:bg-[#F5ECE0] transition"
               aria-label="Open order cart"
             >
-              <ShoppingBag className="h-4 w-4 text-[#6B442E]" />
+              <ShoppingBag className="h-4 w-4 text-[#C86D2D]" />
               {totalItems > 0 && (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6B442E] px-1.5 text-[11px] font-bold text-[#F7EFE5]">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C86D2D] px-1.5 text-[11px] font-bold text-[#F5ECE0]">
                   {totalItems}
                 </span>
               )}
@@ -104,7 +104,7 @@ export function Navbar({
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-[#2E1E17] hover:text-[#6B442E]"
+              className="lg:hidden p-2 text-[#26221E] hover:text-[#C86D2D]"
               aria-label="Toggle menu"
             >
               {mobileOpen ? (
@@ -118,13 +118,13 @@ export function Navbar({
 
         {/* Mobile Nav Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-[#F7EFE5] border-t border-[#C49E76]/30 px-6 py-5 space-y-3 shadow-xl">
+          <div className="lg:hidden bg-[#F5ECE0] border-t border-[#E0A12E]/30 px-6 py-5 space-y-3 shadow-xl">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2 text-sm font-medium text-[#2E1E17] hover:text-[#6B442E]"
+                className="block py-2 text-sm font-medium text-[#26221E] hover:text-[#C86D2D]"
               >
                 {link.label}
               </Link>
@@ -132,7 +132,7 @@ export function Navbar({
             <Link
               href="/admin"
               onClick={() => setMobileOpen(false)}
-              className="block py-2 text-xs font-semibold text-[#6B442E]"
+              className="block py-2 text-xs font-semibold text-[#C86D2D]"
             >
               Owner Admin Portal
             </Link>
@@ -141,8 +141,8 @@ export function Navbar({
       </header>
 
       {/* Sticky Mobile Ordering Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-between border-t border-[#C49E76]/35 bg-[#F7EFE5]/95 px-4 py-2.5 backdrop-blur-md lg:hidden shadow-[0_-8px_24px_rgba(46,30,23,0.08)]">
-        <Link href="/menu" className="text-xs font-semibold text-[#2E1E17]">
+      <div className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-between border-t border-[#E0A12E]/35 bg-[#F5ECE0]/95 px-4 py-2.5 backdrop-blur-md lg:hidden shadow-[0_-8px_24px_rgba(46,30,23,0.08)]">
+        <Link href="/menu" className="text-xs font-semibold text-[#26221E]">
           Explore Menu
         </Link>
         <div className="flex items-center gap-2">
@@ -150,13 +150,13 @@ export function Navbar({
             href={`https://wa.me/${cleanWa}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-[#6B442E] px-3.5 py-1.5 text-[11px] font-semibold text-[#6B442E]"
+            className="rounded-full border border-[#C86D2D] px-3.5 py-1.5 text-[11px] font-semibold text-[#C86D2D]"
           >
             WhatsApp
           </a>
           <button
             onClick={openCart}
-            className="rounded-full bg-[#6B442E] px-4 py-1.5 text-[11px] font-semibold text-[#F7EFE5]"
+            className="rounded-full bg-[#C86D2D] px-4 py-1.5 text-[11px] font-semibold text-[#F5ECE0]"
           >
             Order ({totalItems})
           </button>

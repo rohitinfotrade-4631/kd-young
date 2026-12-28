@@ -29,7 +29,7 @@ export function MenuCard({
     <article className="card-luxury group flex flex-col p-4 sm:p-5">
       {/* Top Image Frame with Smooth Hover Reveal */}
       <div
-        className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F7EFE5] cursor-pointer"
+        className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F5ECE0] cursor-pointer"
         onClick={() => onSelect?.(item)}
       >
         <img
@@ -38,7 +38,7 @@ export function MenuCard({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E130E]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A17]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         {/* FSSAI-style Veg / Non-Veg indicator pill */}
         <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-[#FFFDF9]/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-semibold shadow-xs">
@@ -63,8 +63,8 @@ export function MenuCard({
         </div>
 
         {(item.badge || item.is_bestseller === 1) && (
-          <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#2E1E17]/92 backdrop-blur-xs px-3 py-1 text-[10px] font-semibold text-[#F7EFE5] shadow-xs">
-            <Sparkles className="h-2.5 w-2.5 text-[#C49E76]" />
+          <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[#26221E]/92 backdrop-blur-xs px-3 py-1 text-[10px] font-semibold text-[#F5ECE0] shadow-xs">
+            <Sparkles className="h-2.5 w-2.5 text-[#E0A12E]" />
             {item.badge || "Best Seller"}
           </div>
         )}

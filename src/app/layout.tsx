@@ -84,7 +84,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${playfair.variable} ${plusJakarta.variable} ${satisfy.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FBF7F1] text-[#2E1E17]">
+      <body className="min-h-full flex flex-col bg-[#FAF6F0] text-[#26221E]">
         <PageLoader />
         <script
           type="application/ld+json"

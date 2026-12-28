@@ -60,8 +60,8 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
             }}
             className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
               filter === f
-                ? "bg-[#2E1E17] text-[#F7EFE5] shadow-sm"
-                : "bg-[#FFFDF9] text-[#6E5D53] border border-[#C49E76]/25 hover:bg-[#F7EFE5] hover:text-[#2E1E17]"
+                ? "bg-[#26221E] text-[#F5ECE0] shadow-sm"
+                : "bg-[#FFFDF9] text-[#5E564F] border border-[#E0A12E]/25 hover:bg-[#F5ECE0] hover:text-[#26221E]"
             }`}
           >
             {f}
@@ -71,7 +71,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
 
       {/* Balanced Uniform Grid (Zero empty column gaps) */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl bg-[#FFFDF9] border border-[#C49E76]/25 p-12 text-center text-sm text-[#6E5D53]">
+        <div className="rounded-3xl bg-[#FFFDF9] border border-[#E0A12E]/25 p-12 text-center text-sm text-[#5E564F]">
           No media in this category yet. Upload photos or videos from the Admin
           Dashboard.
         </div>
@@ -83,7 +83,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
               onClick={() => setActiveIndex(idx)}
               className="card-luxury group overflow-hidden p-3.5 cursor-pointer flex flex-col"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F7EFE5]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F5ECE0]">
                 {item.media_type === "video" ? (
                   <>
                     <video
@@ -92,8 +92,8 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
                       playsInline
                       className="h-full w-full object-cover"
                     />
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#1E130E]/35">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#C49E76] text-[#1E130E] shadow-lg">
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#1D1A17]/35">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E0A12E] text-[#1D1A17] shadow-lg">
                         <Play className="h-6 w-6 ml-0.5" />
                       </div>
                     </div>
@@ -107,17 +107,17 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
                   />
                 )}
 
-                <span className="absolute top-3 left-3 rounded-full bg-[#FFFDF9]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#73503C] shadow-xs">
+                <span className="absolute top-3 left-3 rounded-full bg-[#FFFDF9]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#C86D2D] shadow-xs">
                   {item.category}
                 </span>
 
-                <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1E130E]/75 text-[#F7EFE5] opacity-0 group-hover:opacity-100 transition">
+                <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1D1A17]/75 text-[#F5ECE0] opacity-0 group-hover:opacity-100 transition">
                   <Expand className="h-3.5 w-3.5" />
                 </span>
               </div>
 
               <div className="px-1.5 pt-3.5 pb-1">
-                <p className="font-display text-xl font-medium text-[#2E1E17] group-hover:text-[#73503C] transition line-clamp-1">
+                <p className="font-display text-xl font-medium text-[#26221E] group-hover:text-[#C86D2D] transition line-clamp-1">
                   {item.title}
                 </p>
               </div>
@@ -129,7 +129,7 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
       {/* Fullscreen Lightbox */}
       {activeItem && activeIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E130E]/92 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1D1A17]/92 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
         >
@@ -178,13 +178,13 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
               <img
                 src={activeItem.media_url}
                 alt={activeItem.title}
-                className="max-h-[78vh] w-auto mx-auto object-contain rounded-2xl border border-[#C49E76]/40"
+                className="max-h-[78vh] w-auto mx-auto object-contain rounded-2xl border border-[#E0A12E]/40"
               />
             )}
-            <p className="mt-4 font-display text-2xl text-[#F7EFE5]">
+            <p className="mt-4 font-display text-2xl text-[#F5ECE0]">
               {activeItem.title}
             </p>
-            <p className="text-xs font-medium text-[#C49E76] mt-1">
+            <p className="text-xs font-medium text-[#E0A12E] mt-1">
               {activeItem.category}
             </p>
           </div>

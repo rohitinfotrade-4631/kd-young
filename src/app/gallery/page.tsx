@@ -18,22 +18,22 @@ export default function GalleryPage() {
   const items = getGalleryItems();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF7F1]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F0]">
       <Navbar
         businessName={settings.business_name}
         whatsappNumber={settings.whatsapp_number}
       />
 
-      <section className="relative overflow-hidden bg-[#FBF7F1] pt-32 pb-12 text-center">
+      <section className="relative overflow-hidden bg-[#FAF6F0] pt-32 pb-12 text-center">
         <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 h-[380px] w-[580px] rounded-full mocha-radial-glow opacity-80" />
         <div className="relative mx-auto max-w-4xl px-4">
-          <p className="font-script text-2xl text-[#73503C]">
+          <p className="font-script text-2xl text-[#C86D2D]">
             Authentic Restaurant Photography
           </p>
-          <h1 className="font-display text-5xl sm:text-6xl font-medium text-[#2E1E17] mt-1">
+          <h1 className="font-display text-5xl sm:text-6xl font-medium text-[#26221E] mt-1">
             Restaurant Gallery
           </h1>
-          <p className="mt-3 text-sm text-[#6E5D53] max-w-xl mx-auto">
+          <p className="mt-3 text-sm text-[#5E564F] max-w-xl mx-auto">
             Take a tour of our Nihal Singh Wala cafe — from our illuminated
             entrance and golden-yellow booth seating to freshly plated dishes.
           </p>
