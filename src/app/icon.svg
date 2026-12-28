@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="#2E1E17" />
-  <rect x="5.5" y="5.5" width="53" height="53" rx="14.5" stroke="#C49E76" stroke-width="1.6" />
-  <path d="M27 16C27 13.5 29.5 13 29.5 10.5M32 15C32 12 34.5 11.5 34.5 9M37 16C37 13.5 39.5 13 39.5 10.5" stroke="#C49E76" stroke-width="1.6" stroke-linecap="round" />
-  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="21" letter-spacing="1.2" fill="#F7EFE5">KD</text>
-  <path d="M18 46.5C23 49.5 41 49.5 46 46.5" stroke="#C49E76" stroke-width="1.8" stroke-linecap="round" />
-</svg>
